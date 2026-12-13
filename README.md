@@ -4,7 +4,22 @@ A React desktop-style calculator backed by a Spring Boot decimal arithmetic API.
 
 ## Run locally
 
-Use JDK 17 and Node.js with npm. The project was verified with Node.js 24.13.0 and npm 11.6.2. Open the repository root in IntelliJ IDEA to work on both applications. The Maven project is linked at `backend/pom.xml`.
+Install JDK 17 and Node.js with npm (Node 20.19+ in the 20.x line, or 22.12+). The project was verified with Node.js 24.13.0 and npm 11.6.2. Set `JAVA_HOME` to the JDK directory or put `java` and `javac` on your path. Make `node` and `npm` available in the terminal. The first run needs network access to download any uncached Maven and npm dependencies.
+
+### Start both applications
+
+From the repository root, run the launcher for your platform. You can also invoke it by its full path from another directory.
+
+| Platform | Command | How to stop |
+|---|---|---|
+| Windows (PowerShell or Command Prompt) | `.\start.bat` | Press Ctrl+C in the frontend terminal and close the **Calculator backend** window. |
+| Linux or macOS (Bash) | `./start.sh` | Press Ctrl+C in the launcher terminal to stop both services. |
+
+Each launcher runs `npm ci` using the lockfile, starts Spring Boot with the Maven Wrapper, and starts Vite. Once both servers report ready, open [the calculator](http://localhost:5173). Vite proxies `/api` to the backend on port 8080. Both ports must be available. If startup fails, check the Vite terminal and the Maven output (in the backend window on Windows).
+
+### Start manually
+
+Open the repository root in IntelliJ IDEA to work on both applications. The Maven project is linked at `backend/pom.xml`.
 
 Start Spring Boot from the repository root in one terminal.
 
@@ -17,11 +32,11 @@ In a second terminal, start the frontend from the repository root.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open [the calculator](http://localhost:5173). Vite listens on port 5173 and proxies relative `/api` requests to Spring Boot on port 8080. On Windows, the backend also provides `.\mvnw.cmd`.
+On Windows, use `.\mvnw.cmd spring-boot:run` for the backend.
 
 ## Project layout
 
@@ -37,6 +52,7 @@ frontend/
   src/
     App.tsx  main.tsx
     components/  services/  styles/  types/
+start.bat  start.sh
 .gitignore
 README.md
 ```
