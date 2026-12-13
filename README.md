@@ -97,7 +97,13 @@ npm test
 npm run build
 ```
 
-JUnit covers arithmetic, large operands, concurrent use, registration, and Spring service wiring. Vitest and React Testing Library cover keypad behavior, pending and error states, delegation, and precision at the JSON boundary. The production frontend build is written to `frontend/dist/`.
+JUnit covers arithmetic, large operands, concurrent use, registration, and Spring service wiring. MockMvc tests exercise the REST endpoint with the Spring-managed service and verify successful responses and input errors. Vitest and React Testing Library cover keypad behavior, pending and error states, delegation, and precision at the JSON boundary. The production frontend build is written to `frontend/dist/`.
+
+## How AI was used
+
+The project developer defined the requirements in stages, including the four operations, the Strategy pattern, and the decimal precision rules. OpenAI Codex used those requirements to implement the Spring Boot service and REST endpoint, build the React interface, and write the tests and startup scripts.
+
+Codex also ran the automated suites and checked the complete calculation path in a browser. For example, it submitted two 10,000-digit operands through the React interface and compared the returned product with the expected 20,000 digits. During keyboard verification, Codex corrected how the UI handled subtraction after an explicitly entered zero and added a regression test for `0 - 2`.
 
 ## Limits
 
