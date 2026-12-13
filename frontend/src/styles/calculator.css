@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  color: #262b24;
+  background: #eeeae1;
+  font-synthesis: none;
+}
+body { margin: 0; min-width: 240px; }
+.desk {
+  min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; gap: 1.6rem; padding: 2rem 1rem;
+  background-image: radial-gradient(#958e7e55 .7px, transparent .8px); background-size: 10px 10px;
+}
+.instrument {
+  width: min(100%, 24rem); min-width: 0; padding: clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid #21251f; border-radius: 1.45rem; background: #343a33;
+  box-shadow: inset 0 2px 0 #646c5e, 0 6px 0 #20251f, 0 18px 35px -12px #49433180;
+}
+.faceplate, .screen-caption { display: flex; align-items: center; justify-content: space-between; }
+.faceplate { margin: .25rem 0 1.25rem; }
+h1 { font: 650 1.6rem/1 "DM Sans", system-ui, sans-serif; letter-spacing: -.055em; color: #f5f2e7; margin: 0; }
+.grille { width: 3.4rem; height: .7rem; background: repeating-linear-gradient(120deg,#191e19 0 2px,transparent 2px 5px); }
+.screen { background: #d4ddbd; border-radius: .5rem; padding: 1rem; border: 3px solid #262c25; box-shadow: inset 0 2px 6px #58634655; }
+.screen-caption { text-transform: uppercase; font-size: .67rem; letter-spacing: .12em; color: #42513a; }
+.expression, .readout { overflow-x: auto; white-space: nowrap; text-align: right; scrollbar-width: thin; }
+.expression { min-height: 1.5rem; margin-top: .65rem; font-size: .85rem; }
+.readout { display: block; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.35; letter-spacing: -.055em; }
+.screen [role=alert], .screen [role=status] { font-size: .8rem; margin-top: .35rem; overflow-wrap: anywhere; }
+.keypad { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .65rem; margin-top: 1.35rem; }
+.key { min-height: 3.35rem; border: 0; border-radius: .52rem; color: #242921; background: #f0eee3; font-family: inherit; font-weight: 500; font-size: 1.45rem; line-height: 1; box-shadow: 0 3px 0 #171d16, inset 0 1px 1px #fff8; cursor: pointer; }
+.key:hover:enabled { filter: brightness(1.07); }
+.key:active:enabled { transform: translateY(2px); box-shadow: 0 1px 0 #171d16; }
+.key:disabled { opacity: .66; cursor: default; }
+.key.utility { background: #b6beb0; font-size: 1.15rem; }
+.key.operator { background: #dad6be; }
+.key.equals { background: #ffad60; }
+.key.wide { grid-column: span 2; }
+:focus-visible { outline: 3px solid #4184c0; outline-offset: 2px; }
+.shortcuts { width: min(100%,24rem); font-size: .78rem; line-height: 1.6; }
+.shortcuts summary { cursor: pointer; text-align: center; color: #454c42; }
+.shortcuts p { margin: .65rem 0 0; }
+kbd { font: inherit; font-weight: bold; }
