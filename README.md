@@ -58,7 +58,10 @@ From the `frontend` directory, run `npm ci`, `npm test` and `npm run build`.
 Development was organized using three separate AI chats and agents:
 
 1. **Chat 1 — Architecture and prompt creation:** Discussed requirements, selected technologies and design patterns, defined development stages and prepared implementation prompts.
+https://chatgpt.com/share/6b1f270a-2234-83eb-8bee-60a7b241ae6d
 2. **Chat 2 — Code review and prompt creation:** Independently reviewed the implementation, identified potential issues and prepared corrective prompts to improve code quality, architecture and test coverage.
+https://chatgpt.com/share/6b1f7f3b-f288-83ed-a08a-aa5bc1cd4bfb
 3. **Agent 3 — Implementation (Codex in IntelliJ IDEA):** Executed the prompts, created and modified source code, implemented tests, ran builds and resolved technical issues.
+AI-UsedPromptsForCoding.pdf
 
 The developer supervised the process, made architectural decisions and validated the results throughout development.
